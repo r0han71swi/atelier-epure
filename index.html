@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr-CH" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Épure — Institut de beauté & bien-être à Porrentruy (Maquette)</title>
+    <meta name="description" content="Maquette de démonstration fictive d'un institut de beauté et bien-être à Porrentruy (Canton du Jura, Suisse).">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FBF9F6',
+                        ivoryDark: '#F3EFE9',
+                        sage: '#3D4F46',
+                        sageLight: '#52685D',
+                        sagePale: '#E9EFEA',
+                        sand: '#C4A484',
+                        sandLight: '#EFE6DC',
+                        ink: '#262B28',
+                        muted: '#5E6661'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles de base et confort visuel */
+        body {
+            background-color: #FBF9F6;
+            color: #262B28;
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animations d'apparition au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Transition de la modale de réservation */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(30px) scale(0.98);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* Onglets actifs */
+        .tab-btn {
+            transition: all 0.25s ease;
+        }
+        .tab-btn.active {
+            background-color: #3D4F46;
+            color: #FBF9F6;
+            border-color: #3D4F46;
+        }
+
+        /* Effet subtil sur les cartes de soin */
+        .service-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-2px);
+            border-color: #C4A484;
+            box-shadow: 0 12px 28px -12px rgba(61, 79, 70, 0.12);
+        }
+
+        /* Cacher la barre de défilement horizontale sur les onglets mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="pb-20 md:pb-0 selection:bg-sage selection:text-ivory">
+
+    <!-- Bandeau discret de démonstration -->
+    <div class="bg-sage text-ivory/90 text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-sand mr-1.5 align-middle"></span>
+        Maquette de démonstration fictive — Aucun vrai rendez-vous ni paiement n'est enregistré.
+    </div>
+
+    <!-- En-tête fixe épuré -->
+    <header id="navbar" class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-ink/5 transition-shadow duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo SVG + Nom -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <svg class="w-8 h-8 text-sage transition-transform duration-500 group-hover:rotate-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+                    <path d="M20 8C20 8 11 16 11 23C11 27.9706 15.0294 32 20 32C24.9706 32 29 27.9706 29 23C29 16 20 8 20 8Z" stroke="currentColor" stroke-width="1.4" fill="#E9EFEA"/>
+                    <path d="M20 13V32M20 22L25 18M20 26L15 22" stroke="#C4A484" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block font-serif text-lg sm:text-xl font-medium text-sage tracking-tight">Atelier Épure</span>
+                    <span class="block text-[10px] uppercase tracking-[0.2em] text-muted">Porrentruy</span>
+                </div>
+            </a>
+
+            <!-- Navigation desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+                <a href="#soins" class="hover:text-sage transition-colors">Soins & Tarifs</a>
+                <a href="#valeurs" class="hover:text-sage transition-colors">L'institut</a>
+                <a href="#avis" class="hover:text-sage transition-colors">Avis</a>
+                <a href="#contact" class="hover:text-sage transition-colors">Horaires & Accès</a>
+            </nav>
+
+            <!-- Bouton Réserver -->
+            <button onclick="openBookingModal()" class="inline-flex items-center gap-2 bg-sage hover:bg-sageLight text-ivory text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full transition-colors shadow-sm active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Réserver</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Section Hero -->
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+            <!-- Motif botanique SVG en arrière-plan -->
+            <div class="pointer-events-none absolute -top-20 -right-20 w-80 sm:w-[460px] opacity-[0.07] text-sage">
+                <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M220 380C220 280 200 180 120 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M195 260C140 240 100 200 85 150C135 160 175 190 195 260Z" fill="currentColor"/>
+                    <path d="M205 220C260 200 300 160 320 110C265 120 225 155 205 220Z" fill="currentColor"/>
+                    <path d="M168 165C118 140 90 100 82 55C130 68 160 105 168 165Z" fill="currentColor"/>
+                    <path d="M178 135C225 110 260 72 275 30C225 45 192 82 178 135Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Colonne texte -->
+                <div class="lg:col-span-7 reveal is-visible">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sandLight text-sage text-xs font-medium mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sand"></span>
+                        Institut de beauté & bien-être • Porrentruy
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-sage leading-[1.12] tracking-tight mb-5">
+                        Le soin sur mesure, dans le calme de <span class="italic text-sand">l'Ajoie</span>.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-8">
+                        Accordez-vous une parenthèse douce et personnalisée au cœur de Porrentruy. Des soins visage, massages et rituels conçus pour respecter votre peau et votre rythme.
+                    </p>
+
+                    <!-- Boutons CTA -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mb-10">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-sageLight text-ivory font-medium px-7 py-3.5 rounded-full transition-all shadow-md shadow-sage/15 active:scale-[0.98]">
+                            Prendre rendez-vous
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                        <a href="#soins" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ivory border border-sage/25 hover:border-sage text-sage font-medium px-7 py-3.5 rounded-full transition-colors">
+                            Voir les tarifs
+                        </a>
+                    </div>
+
+                    <!-- Badges locaux -->
+                    <div class="flex flex-wrap gap-x-6 gap-y-3 text-xs sm:text-sm text-muted">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-sagePale text-sage flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            Parking à proximité
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-sagePale text-sage flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </span>
+                            Réservation en ligne 24h/24
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-sagePale text-sage flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </span>
+                            Produits doux & respectueux
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne visuelle SVG éditoriale -->
+                <div class="lg:col-span-5 reveal is-visible" style="transition-delay: 120ms;">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Cadre décoratif arrière -->
+                        <div class="absolute -inset-3 rounded-[2.2rem] border border-sand/40 -rotate-2 pointer-events-none"></div>
+
+                        <!-- Carte visuelle principale (sans image externe) -->
+                        <div class="relative rounded-[2rem] overflow-hidden bg-gradient-to-br from-sage via-[#465B50] to-[#2F3E37] p-8 sm:p-10 text-ivory shadow-xl aspect-[4/5] flex flex-col justify-between">
+                            <!-- Motif SVG doux interne -->
+                            <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="320" cy="110" r="140" stroke="#C4A484" stroke-width="1"/>
+                                <circle cx="320" cy="110" r="95" stroke="#FBF9F6" stroke-width="0.7" stroke-dasharray="4 6"/>
+                                <path d="M60 440C140 340 210 260 270 110" stroke="#FBF9F6" stroke-width="1.2"/>
+                                <path d="M165 305C110 295 85 260 80 220C125 228 155 258 165 305Z" fill="#C4A484" fill-opacity="0.35"/>
+                                <path d="M210 230C260 218 290 185 300 148C255 155 225 185 210 230Z" fill="#FBF9F6" fill-opacity="0.22"/>
+                                <path d="M125 365C175 358 205 332 220 298C178 302 145 325 125 365Z" fill="#FBF9F6" fill-opacity="0.18"/>
+                            </svg>
+
+                            <div class="relative flex items-center justify-between">
+                                <span class="text-[11px] uppercase tracking-[0.22em] text-sand">Signature</span>
+                                <span class="px-3 py-1 rounded-full bg-ivory/10 backdrop-blur-sm text-[11px]">Sur rendez-vous</span>
+                            </div>
+
+                            <div class="relative my-auto py-8">
+                                <p class="font-serif italic text-3xl sm:text-4xl leading-snug text-ivory/95 mb-3">
+                                    « Ralentir, respirer, prendre soin de soi. »
+                                </p>
+                                <div class="w-12 h-px bg-sand my-4"></div>
+                                <p class="text-sm text-ivory/75 max-w-xs">
+                                    Chaque séance débute par un échange bref afin d'adapter les gestes et les textures aux besoins de votre peau.
+                                </p>
+                            </div>
+
+                            <!-- Mini encart flottant -->
+                            <div class="relative bg-ivory text-ink rounded-2xl p-4 flex items-center justify-between shadow-lg">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-muted font-medium">Prochaine disponibilité</p>
+                                    <p class="text-sm font-semibold text-sage mt-0.5" id="hero-next-slot">Demain • 10h00</p>
+                                </div>
+                                <button onclick="openBookingModal()" class="text-xs font-medium bg-sagePale hover:bg-sage hover:text-ivory text-sage px-3.5 py-2 rounded-full transition-colors">
+                                    Réserver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Carte des soins & Tarifs -->
+        <section id="soins" class="py-16 sm:py-24 bg-ivoryDark/60 border-y border-ink/5">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
+                    <span class="text-xs uppercase tracking-[0.22em] text-sand font-semibold">La carte</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-sage mt-2 mb-3">Soins & Tarifs</h2>
+                    <p class="text-sm sm:text-base text-muted">
+                        Des prestations claires, sans surprise. Tarifs en francs suisses (CHF), incluant le diagnostic express et le temps d'échange.
+                    </p>
+                </div>
+
+                <!-- Onglets filtrables -->
+                <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8 reveal" role="tablist" aria-label="Catégories de soins">
+                    <button class="tab-btn active whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium border border-sage/20 bg-ivory text-sage" data-category="visage" role="tab" aria-selected="true">
+                        Soins visage
+                    </button>
+                    <button class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium border border-sage/20 bg-ivory text-sage" data-category="corps" role="tab" aria-selected="false">
+                        Massages & Corps
+                    </button>
+                    <button class="tab-btn whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium border border-sage/20 bg-ivory text-sage" data-category="mains" role="tab" aria-selected="false">
+                        Beauté mains & regard
+                    </button>
+                </div>
+
+                <!-- Grille dynamique des soins -->
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 reveal">
+                    <!-- Rempli par JavaScript -->
+                </div>
+
+                <p class="text-center text-xs text-muted mt-8">
+                    Paiement accepté sur place : Twint, cartes bancaires (Maestro/Visa/Mastercard) et espèces.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section Pourquoi nous choisir -->
+        <section id="valeurs" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-2xl mb-10 sm:mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.22em] text-sand font-semibold">L'institut</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-sage mt-2 mb-3">Une expérience pensée pour votre tranquillité</h2>
+                    <p class="text-sm sm:text-base text-muted">
+                        Tout est conçu pour que votre rendez-vous soit simple à organiser et agréable dès la première minute.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Carte 1 -->
+                    <div class="bg-ivory border border-ink/8 rounded-3xl p-7 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-sagePale text-sage flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl text-sage mb-2.5">Approche personnalisée</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Aucun protocole figé. Chaque soin est ajusté selon la sensibilité de votre peau, la saison et vos préférences olfactives.
+                        </p>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="bg-ivory border border-ink/8 rounded-3xl p-7 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-sandLight text-sage flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl text-sage mb-2.5">Zéro attente au téléphone</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Consultez les créneaux disponibles et réservez votre soin en quelques clics à tout moment, même en soirée ou le dimanche.
+                        </p>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="bg-ivory border border-ink/8 rounded-3xl p-7 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-sagePale text-sage flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl text-sage mb-2.5">Cadre apaisant à Porrentruy</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Une cabine calme et lumineuse située à deux pas du centre-ville, avec places de parc accessibles à proximité immédiate.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Exemples d'avis clients (Fictifs) -->
+        <section id="avis" class="py-14 sm:py-20 bg-sage text-ivory">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.22em] text-sand font-semibold">Témoignages</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl mt-2">Exemples d'avis clients</h2>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] bg-ivory/10 text-ivory/85 px-3 py-1.5 rounded-full w-fit">
+                        Contenu fictif — Exemple de mise en page
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+                    <article class="bg-ivory/5 border border-ivory/10 rounded-3xl p-6">
+                        <div class="flex items-center gap-1 text-sand mb-4 text-sm" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="text-sm text-ivory/90 leading-relaxed mb-5">
+                            « Un vrai moment de déconnexion. Le diagnostic avant le soin visage change tout, je suis ressortie reposée et ma peau était lumineuse. »
+                        </p>
+                        <div class="text-xs text-ivory/65">
+                            <strong class="text-ivory font-medium">Camille B.</strong> — Porrentruy <span class="italic">(avis fictif)</span>
+                        </div>
+                    </article>
+
+                    <article class="bg-ivory/5 border border-ivory/10 rounded-3xl p-6">
+                        <div class="flex items-center gap-1 text-sand mb-4 text-sm" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="text-sm text-ivory/90 leading-relaxed mb-5">
+                            « La réservation en ligne est super pratique quand on termine tard. L'ambiance est douce et le massage dos et nuque m'a fait un bien fou. »
+                        </p>
+                        <div class="text-xs text-ivory/65">
+                            <strong class="text-ivory font-medium">Sarah M.</strong> — Alle <span class="italic">(avis fictif)</span>
+                        </div>
+                    </article>
+
+                    <article class="bg-ivory/5 border border-ivory/10 rounded-3xl p-6">
+                        <div class="flex items-center gap-1 text-sand mb-4 text-sm" aria-label="5 étoiles sur 5">★★★★★</div>
+                        <p class="text-sm text-ivory/90 leading-relaxed mb-5">
+                            « Institut très propre, accueil chaleureux et sans précipitation. Facile de se garer à côté, je recommande les yeux fermés. »
+                        </p>
+                        <div class="text-xs text-ivory/65">
+                            <strong class="text-ivory font-medium">Julie R.</strong> — Courgenay <span class="italic">(avis fictif)</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact, Horaires & Accès -->
+        <section id="contact" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                    <!-- Coordonnées & Horaires -->
+                    <div class="lg:col-span-6 bg-ivory border border-ink/8 rounded-3xl p-7 sm:p-9 shadow-sm flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-xs uppercase tracking-[0.22em] text-sand font-semibold">Contact & Accès</span>
+                                <!-- Indicateur dynamique d'ouverture -->
+                                <span id="open-status-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-sagePale text-sage">
+                                    <span class="w-2 h-2 rounded-full bg-sage"></span>
+                                    Vérification...
+                                </span>
+                            </div>
+
+                            <h2 class="font-serif text-3xl text-sage mb-6">Nous trouver à Porrentruy</h2>
+
+                            <div class="space-y-4 text-sm mb-8">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-9 h-9 rounded-xl bg-ivoryDark text-sage flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    </span>
+                                    <div>
+                                        <p class="font-medium text-ink">Rue Exemple 12</p>
+                                        <p class="text-muted">2900 Porrentruy • Canton du Jura, Suisse</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="w-9 h-9 rounded-xl bg-ivoryDark text-sage flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                    </span>
+                                    <div>
+                                        <a href="tel:+41320000001" class="font-medium text-sage hover:underline">+41 32 000 00 01</a>
+                                        <p class="text-xs text-muted">Numéro fictif de démonstration</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="w-9 h-9 rounded-xl bg-ivoryDark text-sage flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    </span>
+                                    <div>
+                                        <a href="mailto:contact@atelier-epure-demo.ch" class="font-medium text-sage hover:underline">contact@atelier-epure-demo.ch</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tableau des horaires -->
+                            <div class="border-t border-ink/8 pt-5">
+                                <h3 class="text-xs uppercase tracking-[0.18em] text-muted font-semibold mb-3">Horaires d'ouverture</h3>
+                                <ul id="hours-list" class="space-y-2 text-sm">
+                                    <!-- Rempli par JS pour surligner le jour actuel -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-7">
+                            <a href="tel:+41320000001" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 border border-sage/25 hover:border-sage text-sage font-medium text-sm px-5 py-3 rounded-full transition-colors">
+                                Appeler
+                            </a>
+                            <button onclick="openBookingModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-sage hover:bg-sageLight text-ivory font-medium text-sm px-6 py-3 rounded-full transition-colors">
+                                Prendre rendez-vous
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Carte visuelle d'accès stylisée (SVG) -->
+                    <div class="lg:col-span-6 reveal" style="transition-delay: 100ms;">
+                        <div class="h-full min-h-[320px] rounded-3xl overflow-hidden border border-ink/8 bg-[#EFECE5] relative flex flex-col justify-between p-6">
+                            <!-- Fond de carte vectoriel stylisé -->
+                            <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 600 460" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="600" height="460" fill="#EAE6DD"/>
+                                <!-- Rues secondaires -->
+                                <path d="M-20 120L620 190" stroke="#FBF9F6" stroke-width="14"/>
+                                <path d="M-20 290L620 240" stroke="#FBF9F6" stroke-width="18"/>
+                                <path d="M160 -20L210 480" stroke="#FBF9F6" stroke-width="16"/>
+                                <path d="M390 -20L340 480" stroke="#FBF9F6" stroke-width="12"/>
+                                <path d="M480 -20L520 480" stroke="#FBF9F6" stroke-width="10"/>
+                                <!-- Zone parc / rivière stylisée -->
+                                <path d="M0 370C140 340 240 400 380 360C480 330 540 355 600 340V460H0V370Z" fill="#DCE4DD"/>
+                                <path d="M0 390C150 360 245 415 390 375C490 348 545 370 600 355" stroke="#B7C9C0" stroke-width="10" stroke-linecap="round"/>
+                                <!-- Blocs bâtiments -->
+                                <rect x="235" y="165" width="75" height="50" rx="8" fill="#E0DBD0"/>
+                                <rect x="75" y="150" width="70" height="80" rx="8" fill="#E0DBD0"/>
+                                <rect x="415" y="185" width="60" height="45" rx="8" fill="#E0DBD0"/>
+                                <rect x="245" y="75" width="85" height="45" rx="8" fill="#E0DBD0"/>
+                            </svg>
+
+                            <!-- Marqueur de position -->
+                            <div class="relative z-10 m-auto flex flex-col items-center">
+                                <div class="bg-ivory text-sage px-4 py-2 rounded-full shadow-lg border border-sage/10 text-xs font-semibold mb-2 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-sand"></span>
+                                    Atelier Épure
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-sage text-ivory flex items-center justify-center shadow-xl ring-8 ring-sage/15">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Info pratique en bas de la carte -->
+                            <div class="relative z-10 bg-ivory/95 backdrop-blur-sm rounded-2xl p-4 border border-ink/5 flex flex-wrap items-center justify-between gap-3">
+                                <div class="text-xs text-muted">
+                                    <strong class="text-ink block mb-0.5">Accès facile</strong>
+                                    À 5 min à pied de la gare CFF • Parking zone bleue à 100 m
+                                </div>
+                                <span class="text-[11px] font-medium text-sage bg-sagePale px-3 py-1 rounded-full">
+                                    Carte fictive
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page sobre -->
+    <footer class="bg-ivoryDark border-t border-ink/8 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-serif text-base text-sage">Atelier Épure</span>
+                <span>• Porrentruy (JU)</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Maquette de démonstration fictive — Site vitrine mobile-first conçu dans le Jura.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Barre d'action fixe en bas sur mobile -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-ink/10 px-3 py-2.5 flex items-center gap-2 shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
+        <a href="tel:+41320000001" class="flex-1 inline-flex flex-col items-center justify-center py-1.5 rounded-xl text-sage hover:bg-sagePale transition-colors">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span class="text-[11px] font-medium">Appeler</span>
+        </a>
+        <a href="#soins" class="flex-1 inline-flex flex-col items-center justify-center py-1.5 rounded-xl text-sage hover:bg-sagePale transition-colors">
+            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span class="text-[11px] font-medium">Tarifs</span>
+        </a>
+        <button onclick="openBookingModal()" class="flex-[1.6] inline-flex items-center justify-center gap-2 bg-sage text-ivory py-3 rounded-xl text-sm font-medium shadow-sm active:scale-95 transition-transform">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Réserver
+        </button>
+    </div>
+
+    <!-- Modale interactive de prise de rendez-vous -->
+    <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-panel bg-ivory w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
+            <!-- En-tête modale -->
+            <div class="sticky top-0 bg-ivory/95 backdrop-blur-sm px-6 pt-5 pb-4 border-b border-ink/8 flex items-center justify-between">
+                <div>
+                    <h2 id="modal-title" class="font-serif text-2xl text-sage">Prendre rendez-vous</h2>
+                    <p class="text-xs text-muted">Simulation interactive (prête pour Cal.com / Calendly)</p>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-ivoryDark hover:bg-sagePale text-ink flex items-center justify-center transition-colors" aria-label="Fermer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Formulaire -->
+            <form id="booking-form" class="p-6 space-y-5">
+                <!-- 1. Choix du soin -->
+                <div>
+                    <label for="booking-service" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">1. Soin souhaité</label>
+                    <select id="booking-service" required class="w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15">
+                        <!-- Rempli par JS -->
+                    </select>
+                </div>
+
+                <!-- 2. Choix de la date -->
+                <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">2. Choisissez un jour</span>
+                    <div id="booking-dates" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+
+                <!-- 3. Choix du créneau -->
+                <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">3. Créneau horaire</span>
+                    <div id="booking-times" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+
+                <!-- 4. Coordonnées -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Prénom</label>
+                        <input type="text" id="booking-name" required placeholder="Ex. Camille" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15">
+                    </div>
+                    <div>
+                        <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Téléphone</label>
+                        <input type="tel" id="booking-phone" required placeholder="079 000 00 00" class="w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15">
+                    </div>
+                </div>
+
+                <!-- Message d'erreur léger -->
+                <p id="booking-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+
+                <!-- Bouton de validation -->
+                <button type="submit" class="w-full bg-sage hover:bg-sageLight text-ivory font-medium py-3.5 rounded-full transition-colors shadow-sm">
+                    Confirmer la demande (Démo)
+                </button>
+            </form>
+
+            <!-- Écran de confirmation -->
+            <div id="booking-success" class="hidden p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-sagePale text-sage flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-serif text-2xl text-sage mb-2">Demande enregistrée</h3>
+                <p class="text-xs text-muted mb-6">
+                    Ceci est une simulation de démonstration — aucun rendez-vous réel n'a été créé. En version finale, ce module se connecte directement à Cal.com ou Calendly.
+                </p>
+                <div id="booking-summary" class="bg-ivoryDark rounded-2xl p-4 text-left text-sm space-y-2 mb-6">
+                    <!-- Rempli par JS -->
+                </div>
+                <button onclick="closeBookingModal()" class="w-full bg-sage hover:bg-sageLight text-ivory font-medium py-3 rounded-full transition-colors">
+                    Retour à la maquette
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           Données des soins (Catégories, durées, prix en CHF)
+           ========================================================= */
+        const SERVICES = [
+            // Soins visage
+            {
+                id: 'eclat-express',
+                category: 'visage',
+                name: 'Soin Éclat Express',
+                duration: '30 min',
+                price: 65,
+                desc: 'Nettoyage doux, gommage adapté et masque coup d’éclat pour réveiller le teint.'
+            },
+            {
+                id: 'equilibre-signature',
+                category: 'visage',
+                name: 'Soin Visage Équilibre',
+                duration: '60 min',
+                price: 110,
+                desc: 'Diagnostic de peau, soin complet sur mesure, modelage relaxant et masque hydratant.'
+            },
+            {
+                id: 'purete-profonde',
+                category: 'visage',
+                name: 'Soin Pureté Profonde',
+                duration: '60 min',
+                price: 115,
+                desc: 'Idéal pour les peaux mixtes ou ternes : désincrustation douce et rééquilibrage.'
+            },
+            {
+                id: 'rituel-absolu',
+                category: 'visage',
+                name: 'Rituel Visage & Crâne',
+                duration: '90 min',
+                price: 135,
+                desc: 'Notre soin le plus complet avec long modelage visage, nuque, épaules et cuir chevelu.'
+            },
+            // Massages & Corps
+            {
+                id: 'dos-nuque',
+                category: 'corps',
+                name: 'Massage Dos & Nuque',
+                duration: '30 min',
+                price: 60,
+                desc: 'Détente ciblée des tensions cervicales et dorsales à l’huile tiède végétale.'
+            },
+            {
+                id: 'relaxant-corps',
+                category: 'corps',
+                name: 'Massage Relaxant Corps',
+                duration: '60 min',
+                price: 105,
+                desc: 'Enveloppement fluide de la tête aux pieds pour relâcher le stress et apaiser le corps.'
+            },
+            {
+                id: 'gommage-corps',
+                category: 'corps',
+                name: 'Gommage & Hydratation',
+                duration: '60 min',
+                price: 95,
+                desc: 'Exfoliation douce suivie d’une application de lait nourrissant pour une peau satinée.'
+            },
+            {
+                id: 'parenthese-90',
+                category: 'corps',
+                name: 'Parenthèse Bien-Être',
+                duration: '90 min',
+                price: 135,
+                desc: 'Alliance d’un massage corps complet et d’un soin express du visage.'
+            },
+            // Beauté mains & regard
+            {
+                id: 'manucure-douce',
+                category: 'mains',
+                name: 'Beauté des Mains',
+                duration: '30 min',
+                price: 45,
+                desc: 'Limage, soin des cuticules, massage court et base fortifiante naturelle.'
+            },
+            {
+                id: 'vernis-semi',
+                category: 'mains',
+                name: 'Pose Semi-Permanent',
+                duration: '60 min',
+                price: 70,
+                desc: 'Préparation soignée de l’ongle et pose de vernis longue tenue aux teintes élégantes.'
+            },
+            {
+                id: 'restructuration-sourcils',
+                category: 'mains',
+                name: 'Épilation & Regard',
+                duration: '30 min',
+                price: 45,
+                desc: 'Restructuration naturelle de la ligne des sourcils et teinture douce sur demande.'
+            },
+            {
+                id: 'rehaussement-cils',
+                category: 'mains',
+                name: 'Rehaussement de Cils',
+                duration: '60 min',
+                price: 85,
+                desc: 'Courbure naturelle et ouverture du regard sans extension, tenue 6 à 8 semaines.'
+            }
+        ];
+
+        const TIME_SLOTS = ['09:00', '10:00', '11:15', '13:30', '14:45', '16:00', '17:15'];
+
+        // Horaires hebdomadaires (0 = Dimanche, 1 = Lundi, ..., 6 = Samedi)
+        const HOURS = [
+            { day: 1, label: 'Lundi', text: 'Fermé', open: null },
+            { day: 2, label: 'Mardi', text: '09:00 – 18:30', open: [9, 18.5] },
+            { day: 3, label: 'Mercredi', text: '09:00 – 18:30', open: [9, 18.5] },
+            { day: 4, label: 'Jeudi', text: '09:00 – 19:30', open: [9, 19.5] },
+            { day: 5, label: 'Vendredi', text: '09:00 – 18:30', open: [9, 18.5] },
+            { day: 6, label: 'Samedi', text: '09:00 – 14:00', open: [9, 14] },
+            { day: 0, label: 'Dimanche', text: 'Fermé', open: null }
+        ];
+
+        let selectedDateLabel = '';
+        let selectedTime = '';
+
+        /* =========================================================
+           Rendu des cartes de soins selon l'onglet actif
+           ========================================================= */
+        function renderServices(category) {
+            const grid = document.getElementById('services-grid');
+            const filtered = SERVICES.filter(s => s.category === category);
+
+            grid.innerHTML = filtered.map(service => `
+                <article class="service-card bg-ivory border border-ink/8 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-2">
+                            <h3 class="font-serif text-xl text-sage leading-snug">${service.name}</h3>
+                            <span class="font-semibold text-sage whitespace-nowrap text-lg">${service.price} CHF</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed mb-5">${service.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-ink/6">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                            <svg class="w-3.5 h-3.5 text-sand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            ${service.duration}
+                        </span>
+                        <button onclick="openBookingModal('${service.id}')" class="text-xs sm:text-sm font-medium text-sage hover:text-ivory hover:bg-sage border border-sage/25 px-4 py-2 rounded-full transition-colors">
+                            Choisir ce soin
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Gestion des onglets
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                renderServices(btn.dataset.category);
+            });
+        });
+
+        /* =========================================================
+           Horaires dynamiques & indicateur d'ouverture
+           ========================================================= */
+        function renderHours() {
+            const now = new Date();
+            const currentDay = now.getDay();
+            const currentHour = now.getHours() + now.getMinutes() / 60;
+
+            const todayInfo = HOURS.find(h => h.day === currentDay);
+            const badge = document.getElementById('open-status-badge');
+
+            if (todayInfo && todayInfo.open && currentHour >= todayInfo.open[0] && currentHour < todayInfo.open[1]) {
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-sagePale text-sage';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600"></span>Ouvert actuellement';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-sandLight text-sage';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-sand"></span>Fermé actuellement';
+            }
+
+            const list = document.getElementById('hours-list');
+            list.innerHTML = HOURS.map(h => {
+                const isToday = h.day === currentDay;
+                return `
+                    <li class="flex items-center justify-between py-1 px-2 rounded-lg ${isToday ? 'bg-sagePale/70 font-semibold text-sage' : 'text-muted'}">
+                        <span>${h.label}${isToday ? ' (aujourd\'hui)' : ''}</span>
+                        <span>${h.text}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           Module de prise de rendez-vous (Modale)
+           ========================================================= */
+        function populateServiceSelect() {
+            const select = document.getElementById('booking-service');
+            select.innerHTML = SERVICES.map(s =>
+                `<option value="${s.id}">${s.name} — ${s.duration} (${s.price} CHF)</option>`
+            ).join('');
+        }
+
+        function getNextBusinessDays(count = 6) {
+            const days = [];
+            const cursor = new Date();
+            const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+            const monthNames = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+            while (days.length < count) {
+                cursor.setDate(cursor.getDate() + 1);
+                const dow = cursor.getDay();
+                // Exclure dimanche (0) et lundi (1)
+                if (dow !== 0 && dow !== 1) {
+                    days.push({
+                        short: dayNames[dow],
+                        num: cursor.getDate(),
+                        month: monthNames[cursor.getMonth()],
+                        full: `${dayNames[dow]}. ${cursor.getDate()} ${monthNames[cursor.getMonth()]}`
+                    });
+                }
+            }
+            return days;
+        }
+
+        function renderDateAndTimePickers() {
+            const days = getNextBusinessDays(6);
+            selectedDateLabel = days[0].full;
+
+            // Mettre à jour le petit badge du Hero
+            document.getElementById('hero-next-slot').textContent = `${days[0].full} • 10h00`;
+
+            const dateContainer = document.getElementById('booking-dates');
+            dateContainer.innerHTML = days.map((d, idx) => `
+                <button type="button" data-date="${d.full}"
+                    class="date-pill shrink-0 flex flex-col items-center justify-center min-w-[68px] py-2.5 px-3 rounded-xl border text-xs transition-all
+                    ${idx === 0 ? 'bg-sage text-ivory border-sage' : 'bg-white text-ink border-ink/15 hover:border-sage'}">
+                    <span class="opacity-80 uppercase text-[10px]">${d.short}</span>
+                    <span class="text-base font-semibold my-0.5">${d.num}</span>
+                    <span class="opacity-80 text-[10px]">${d.month}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.date-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.date-pill').forEach(b => {
+                        b.className = 'date-pill shrink-0 flex flex-col items-center justify-center min-w-[68px] py-2.5 px-3 rounded-xl border text-xs transition-all bg-white text-ink border-ink/15 hover:border-sage';
+                    });
+                    btn.className = 'date-pill shrink-0 flex flex-col items-center justify-center min-w-[68px] py-2.5 px-3 rounded-xl border text-xs transition-all bg-sage text-ivory border-sage';
+                    selectedDateLabel = btn.dataset.date;
+                });
+            });
+
+            selectedTime = TIME_SLOTS[1]; // 10:00 par défaut
+            const timeContainer = document.getElementById('booking-times');
+            timeContainer.innerHTML = TIME_SLOTS.map(t => `
+                <button type="button" data-time="${t}"
+                    class="time-pill py-2 rounded-xl border text-xs font-medium transition-all
+                    ${t === selectedTime ? 'bg-sage text-ivory border-sage' : 'bg-white text-ink border-ink/15 hover:border-sage'}">
+                    ${t}
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.time-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.time-pill').forEach(b => {
+                        b.className = 'time-pill py-2 rounded-xl border text-xs font-medium transition-all bg-white text-ink border-ink/15 hover:border-sage';
+                    });
+                    btn.className = 'time-pill py-2 rounded-xl border text-xs font-medium transition-all bg-sage text-ivory border-sage';
+                    selectedTime = btn.dataset.time;
+                });
+            });
+        }
+
+        function openBookingModal(serviceId = null) {
+            const modal = document.getElementById('booking-modal');
+            const form = document.getElementById('booking-form');
+            const success = document.getElementById('booking-success');
+            const errorEl = document.getElementById('booking-error');
+
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+            errorEl.classList.add('hidden');
+
+            if (serviceId) {
+                document.getElementById('booking-service').value = serviceId;
+            }
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Fermer en cliquant sur le fond ou avec Échap
+        document.getElementById('booking-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'booking-modal') closeBookingModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeBookingModal();
+        });
+
+        // Soumission de la demande (simulation)
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('booking-name').value.trim();
+            const phone = document.getElementById('booking-phone').value.trim();
+            const serviceId = document.getElementById('booking-service').value;
+            const errorEl = document.getElementById('booking-error');
+
+            if (!name || !phone || !selectedDateLabel || !selectedTime) {
+                errorEl.textContent = 'Merci de renseigner votre prénom, votre téléphone et un créneau.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const service = SERVICES.find(s => s.id === serviceId);
+            document.getElementById('booking-summary').innerHTML = `
+                <div class="flex justify-between gap-2"><span class="text-muted">Soin</span><strong class="text-ink text-right">${service.name}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-muted">Durée / Tarif</span><strong class="text-ink">${service.duration} • ${service.price} CHF</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-muted">Date & heure</span><strong class="text-sage">${selectedDateLabel} à ${selectedTime}</strong></div>
+                <div class="flex justify-between gap-2 pt-2 border-t border-ink/10"><span class="text-muted">Client(e)</span><strong class="text-ink">${name} (${phone})</strong></div>
+            `;
+
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-success').classList.remove('hidden');
+        });
+
+        /* =========================================================
+           Animations au défilement & ombre header
+           ========================================================= */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('shadow-sm', window.scrollY > 12);
+        });
+
+        // Initialisation
+        renderServices('visage');
+        populateServiceSelect();
+        renderDateAndTimePickers();
+        renderHours();
+    </script>
+</body>
+</html>
